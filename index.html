@@ -4,20 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>यति कार नेपाल प्रा. लि. — अनलाइन बुकिङ तथा प्रि-बुकिङ पोर्टल</title>
+  <title>यति कार नेपाल प्रा. लि. — आधिकारिक अनलाइन बुकिङ तथा प्रि-बुकिङ</title>
   <style>
     :root {
       --primary: #0f172a;
       --accent: #059669;
-      --accent-dark: #047857;
+      --accent-dark: #065f46;
       --blue: #2563eb;
       --bg: #f1f5f9;
       --card: #ffffff;
       --border: #cbd5e1;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
-      --warning-bg: #fffbeb;
-      --warning-border: #f59e0b;
     }
     * { box-sizing: border-box; }
     body {
@@ -25,24 +23,27 @@
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 12px 12px 40px;
+      padding: 12px 12px 48px;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 540px; margin: 0 auto; }
+    .wrap { max-width: 560px; margin: 0 auto; }
 
-    /* Top Header */
+    /* Sticky Top Bar */
     .topbar {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
       background: var(--primary);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
     }
-    .brand-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .brand-title { font-size: 15px; font-weight: 800; margin: 0; }
     .brand-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
     .badge-live {
       background: #065f46;
@@ -54,13 +55,31 @@
       white-space: nowrap;
     }
 
-    /* Section Cards */
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .hero-shield {
+      background: rgba(255, 255, 255, 0.13);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-top: 8px;
+      font-size: 11.5px;
+    }
+
+    /* Cards */
     .card {
       background: var(--card);
       border: 1px solid #e2e8f0;
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
     .step-header {
@@ -78,35 +97,35 @@
       height: 24px;
       border-radius: 50%;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .step-title { font-size: 15px; font-weight: 700; color: var(--primary); margin: 0; }
+    .step-title { font-size: 14.5px; font-weight: 800; color: var(--primary); margin: 0; }
 
     label {
       display: block;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       color: #334155;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     input[type="text"], input[type="tel"], select {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       font-size: 14px;
       background: #fff;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       outline: none;
     }
     input:focus, select:focus { border-color: var(--blue); }
 
-    /* Nepali Calendar Widget */
+    /* Nepali Calendar */
     .date-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -119,62 +138,56 @@
       padding: 10px;
       background: #f8fafc;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .date-box.active {
       border-color: var(--blue);
       background: #eff6ff;
     }
-    .date-box-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .date-box-bs { font-size: 14px; font-weight: 700; color: var(--primary); margin-top: 3px; }
+    .date-box-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .date-box-bs { font-size: 14px; font-weight: 800; color: var(--primary); margin-top: 3px; }
     .date-box-ad { font-size: 11px; color: #475569; margin-top: 2px; }
 
     .bs-calendar {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
-      background: #ffffff;
-      margin-top: 8px;
+      padding: 10px;
+      background: #fff;
     }
     .cal-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .cal-nav button {
       background: #f1f5f9;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
+      color: var(--primary);
     }
-    .cal-month-title { font-weight: 700; font-size: 14px; color: var(--primary); }
+    .cal-month-title { font-weight: 800; font-size: 14px; color: var(--primary); }
     .cal-weekdays, .cal-days {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
-      gap: 4px;
+      gap: 3px;
     }
-    .cal-weekdays div {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      padding-bottom: 4px;
-    }
+    .cal-weekdays div { font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
     .cal-days div {
-      padding: 7px 2px;
+      padding: 8px 2px;
       border-radius: 8px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      user-select: none;
     }
-    .cal-days div:hover:not(.empty):not(.disabled) { background: #e2e8f0; }
     .cal-days div.empty { cursor: default; }
     .cal-days div.disabled { color: #cbd5e1; cursor: not-allowed; }
-    .cal-days div.selected { background: var(--blue); color: #fff; font-weight: 700; }
+    .cal-days div.selected { background: var(--blue); color: #fff; }
     .cal-days div.in-range { background: #dbeafe; color: #1e40af; }
     .cal-days div.sat { color: #dc2626; }
     .cal-days div.selected.sat { color: #fff; }
@@ -186,31 +199,30 @@
       padding: 8px 12px;
       border-radius: 10px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
       margin-top: 10px;
     }
 
     /* Vehicle List */
-    .veh-list { display: flex; flex-direction: column; gap: 10px; }
+    .veh-list { display: flex; flex-direction: column; gap: 9px; }
     .veh-card {
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      transition: all 0.15s;
       background: #fff;
     }
     .veh-card.selected {
       border-color: var(--accent);
       background: #f0fdf4;
-      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.15);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.18);
     }
-    .veh-name { font-size: 14.5px; font-weight: 700; color: var(--primary); }
-    .veh-spec { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .veh-name { font-size: 14px; font-weight: 800; color: var(--primary); }
+    .veh-spec { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .veh-status {
       display: inline-block;
       font-size: 10.5px;
@@ -221,11 +233,21 @@
       border-radius: 6px;
       margin-top: 4px;
     }
-    .veh-price { text-align: right; }
+    .veh-price { text-align: right; flex-shrink: 0; margin-left: 8px; }
     .veh-rate { font-size: 15px; font-weight: 800; color: var(--accent-dark); }
     .veh-unit { font-size: 11px; color: var(--muted); }
+    .no-veh-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      text-align: center;
+      font-weight: 700;
+    }
 
-    /* Price Summary */
+    /* Summary Box */
     .summary-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -237,7 +259,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      padding: 5px 0;
+      padding: 4px 0;
       color: #334155;
     }
     .sum-row.total {
@@ -248,30 +270,40 @@
       font-weight: 800;
       color: var(--primary);
     }
-    .sum-row.advance {
-      color: var(--accent-dark);
-      font-weight: 700;
-    }
+    .sum-row.advance { color: var(--accent-dark); font-weight: 800; }
 
-    /* Action Buttons */
+    /* Buttons & Prompts */
+    .choice-prompt {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-align: center;
+      line-height: 1.5;
+    }
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 13px 14px;
       border: none;
       border-radius: 12px;
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: opacity 0.15s;
+      text-align: center;
+      text-decoration: none;
     }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-outline {
       background: #fff;
-      border: 1.5px solid var(--primary);
+      border: 2px solid var(--primary);
       color: var(--primary);
       margin-bottom: 10px;
     }
@@ -279,65 +311,40 @@
     .btn-green { background: var(--accent); color: #fff; }
     .btn-dark { background: var(--primary); color: #fff; }
 
-    .choice-prompt {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #1e3a8a;
-      text-align: center;
-    }
-
-    /* QR & Payment Section */
+    /* QR & Payment */
     .qr-box {
-      border: 2px solid #e2e8f0;
+      border: 2px solid #cbd5e1;
       border-radius: 14px;
       padding: 14px;
       text-align: center;
       background: #fff;
       margin-bottom: 12px;
     }
-    .bank-head {
-      font-size: 13px;
-      font-weight: 800;
-      color: #991b1b;
-      margin-bottom: 4px;
-    }
-    .acct-name {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .acct-meta {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
+    .bank-head { font-size: 13px; font-weight: 800; color: #991b1b; margin-bottom: 3px; }
+    .acct-name { font-size: 14.5px; font-weight: 800; color: var(--primary); }
+    .acct-meta { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
     .qr-img-wrap {
-      width: 210px;
-      height: 210px;
+      width: 220px;
+      height: 220px;
       margin: 0 auto 10px;
-      border: 1px solid #cbd5e1;
+      border: 2px solid #cbd5e1;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f8fafc;
+      background: #fff;
       overflow: hidden;
-      padding: 8px;
+      padding: 6px;
     }
     .qr-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .alert-box {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      border-radius: 10px;
+    .alert-danger {
+      background: #fff1f2;
+      border: 2px solid #fda4af;
+      border-radius: 12px;
       padding: 10px 12px;
       font-size: 12px;
+      color: #881337;
       line-height: 1.55;
-      color: #78350f;
       margin-bottom: 12px;
       text-align: left;
     }
@@ -351,8 +358,6 @@
       color: #334155;
       margin-bottom: 14px;
     }
-
-    /* Upload Box */
     .upload-area {
       border: 2px dashed #94a3b8;
       border-radius: 12px;
@@ -362,30 +367,29 @@
       cursor: pointer;
       margin-bottom: 12px;
     }
-    .upload-area.has-file {
-      border-color: var(--accent);
-      background: #f0fdf4;
-    }
-    #previewImg {
-      max-width: 100%;
-      max-height: 200px;
-      border-radius: 8px;
-      margin-top: 10px;
-      display: none;
-    }
+    .upload-area.has-file { border-color: var(--accent); background: #f0fdf4; }
+    #previewImg { max-width: 100%; max-height: 200px; border-radius: 8px; margin-top: 10px; display: none; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- Header -->
+  <!-- Sticky Top Bar -->
   <div class="topbar">
     <div>
       <h1 class="brand-title">यति कार नेपाल प्रा. लि.</h1>
-      <div class="brand-sub">कुसुन्ती-१३, ललितपुर • प्यान: 623683985</div>
+      <div class="brand-sub">कुसुन्ती-१३, ललितपुर • PAN: 623683985</div>
     </div>
-    <div class="badge-live">● EV Self-Drive</div>
+    <div class="badge-live" id="syncBadge">● Live Fleet</div>
+  </div>
+
+  <!-- Official Trust Banner -->
+  <div class="hero">
+    <strong>🔒 आधिकारिक WhatsApp Business (+977 9822799751) बुकिङ पोर्टल</strong>
+    <div class="hero-shield">
+      🛡️ यो पोर्टलले तपाईंको मोबाइलको कुनै डाटा एक्सेस गर्दैन। यस आधिकारिक गेटवेमार्फत हुने भुक्तानी तथा बुकिङको सम्पूर्ण जिम्मेवारी <strong>यति कार नेपाल प्रा. लि. (PAN: ६२३६८३९८५)</strong> ले लिनेछ।
+    </div>
   </div>
 
   <!-- STEP 1: NEPALI CALENDAR -->
@@ -408,7 +412,6 @@
       </div>
     </div>
 
-    <!-- Interactive BS Calendar -->
     <div class="bs-calendar">
       <div class="cal-nav">
         <button type="button" onclick="changeMonth(-1)">◀ अघिल्लो</button>
@@ -424,115 +427,120 @@
     <div class="days-pill" id="daysPill">जम्मा अवधि: १ दिन</div>
   </div>
 
-  <!-- STEP 2: AVAILABLE VEHICLES (Appears once dates are selected) -->
-  <div class="card" id="stepVehicles">
+  <!-- STEP 2: AVAILABLE VEHICLES ONLY (Booked vehicles automatically hidden) -->
+  <div class="card">
     <div class="step-header">
       <span class="step-num">२</span>
-      <h2 class="step-title">उपलब्ध गाडी छान्नुहोस् (Available EVs)</h2>
+      <h2 class="step-title">उपलब्ध गाडी छान्नुहोस् (Booked गाडी नदेखिने)</h2>
     </div>
 
     <div class="veh-list" id="vehicleList"></div>
 
-    <div style="margin-top:14px;">
-      <label for="pickupLocation">पिकअप / ड्रप स्थान छान्नुहोस्</label>
-      <select id="pickupLocation" onchange="recalculate()">
-        <option value="0|कुसुन्ती-१३ मुख्य कार्यालय (निःशुल्क)">कुसुन्ती-१३ मुख्य कार्यालय, ललितपुर (निःशुल्क)</option>
-        <option value="0|नयाँ बानेश्वर हब (निःशुल्क)">नयाँ बानेश्वर हब, काठमाडौँ (निःशुल्क)</option>
-        <option value="0|बालकुमारी / कोटेश्वर हब (निःशुल्क)">बालकुमारी / कोटेश्वर हब (निःशुल्क)</option>
-        <option value="0|एकान्तकुना / बल्खु हब (निःशुल्क)">एकान्तकुना / बल्खु हब (निःशुल्क)</option>
-        <option value="1000|त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल (+रु. १,०००)">त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल (+रु. १,०००)</option>
-        <option value="1000|घर/होटल डेलिभरी - रिङरोड भित्र (+रु. १,०००)">घर/होटल डेलिभरी - रिङरोड भित्र (+रु. १,०००)</option>
-      </select>
-    </div>
+    <div id="pricingArea">
+      <div style="margin-top:14px;">
+        <label for="pickupLocation">पिकअप / ड्रप पोइन्ट छान्नुहोस्</label>
+        <select id="pickupLocation" onchange="recalculate()">
+          <option value="0|बालकुमारी / बल्खु हब (निःशुल्क)">बालकुमारी / बल्खु हब (निःशुल्क)</option>
+          <option value="0|कुसुन्ती-१३ मुख्य कार्यालय, ललितपुर (निःशुल्क)">कुसुन्ती-१३ मुख्य कार्यालय, ललितपुर (निःशुल्क)</option>
+          <option value="0|नयाँ बानेश्वर / एकान्तकुना हब (निःशुल्क)">नयाँ बानेश्वर / एकान्तकुना हब (निःशुल्क)</option>
+          <option value="1000|रिङरोड भित्र घर/होटल डेलिभरी (+रु. १,०००)">रिङरोड भित्र घर/होटल डेलिभरी (+रु. १,०००)</option>
+          <option value="1500|त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल (+रु. १,५००)">त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल (+रु. १,५००)</option>
+        </select>
+      </div>
 
-    <!-- Auto Price Calculation -->
-    <div class="summary-box">
-      <div class="sum-row">
-        <span>छानिएको गाडी:</span>
-        <strong id="sumVehicle">Nammi Box</strong>
-      </div>
-      <div class="sum-row">
-        <span>दैनिक भाडा दर × अवधि:</span>
-        <span id="sumRateDays">रु. ७,००० × १ दिन</span>
-      </div>
-      <div class="sum-row">
-        <span>पिकअप / डेलिभरी शुल्क:</span>
-        <span id="sumPickupFee">रु. ०</span>
-      </div>
-      <div class="sum-row">
-        <span>फिर्ता हुने धरौटी (Refundable Deposit):</span>
-        <span id="sumDeposit">रु. २५,०००</span>
-      </div>
-      <div class="sum-row total">
-        <span>अनुमानित जम्मा भाडा:</span>
-        <span id="sumTotalRent">रु. ७,०००</span>
-      </div>
-      <div class="sum-row advance">
-        <span>प्रि-बुकिङ अग्रिम भुक्तानी (Pre-Booking Advance):</span>
-        <span id="sumAdvance">रु. १०,०००</span>
+      <div class="summary-box">
+        <div class="sum-row">
+          <span>छानिएको गाडी:</span>
+          <strong id="sumVehicle">-</strong>
+        </div>
+        <div class="sum-row">
+          <span>दैनिक भाडा दर × अवधि:</span>
+          <span id="sumRateDays">-</span>
+        </div>
+        <div class="sum-row">
+          <span>पिकअप / डेलिभरी शुल्क:</span>
+          <span id="sumPickupFee">रु. ०</span>
+        </div>
+        <div class="sum-row">
+          <span>फिर्ता हुने धरौटी (Refundable Deposit):</span>
+          <span id="sumDeposit">-</span>
+        </div>
+        <div class="sum-row total">
+          <span>अनुमानित जम्मा भाडा:</span>
+          <span id="sumTotalRent">-</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- STEP 3: CUSTOMER DETAILS & PRE-BOOKING CHOICE -->
-  <div class="card">
+  <!-- STEP 3: CUSTOMER DETAILS & PRE-BOOKING TEMPLATE CHOICE -->
+  <div class="card" id="stepCustomer">
     <div class="step-header">
       <span class="step-num">३</span>
       <h2 class="step-title">ग्राहक विवरण तथा प्रि-बुकिङ छनोट</h2>
     </div>
 
-    <label for="custName">ग्राहकको पूरा नाम *</label>
-    <input type="text" id="custName" placeholder="उदा. प्रमोद पाण्डे" />
+    <label for="custName">पूरा नाम *</label>
+    <input type="text" id="custName" placeholder="पूरा नाम लेख्नुहोस्" />
 
-    <label for="custPhone">सम्पर्क मोबाइल / WhatsApp नम्बर *</label>
-    <input type="tel" id="custPhone" placeholder="उदा. 98XXXXXXXX" />
+    <label for="custPhone">सम्पर्क WhatsApp / मोबाइल नम्बर *</label>
+    <input type="tel" id="custPhone" placeholder="+977 98XXXXXXXX" />
 
     <label for="custAddress">ठेगाना / जाने गन्तव्य</label>
     <input type="text" id="custAddress" placeholder="उदा. ललितपुर, काठमाडौँ उपत्यका बाहिर/भित्र..." />
 
     <div class="choice-prompt">
-      तपाईं प्रि-बुकिङको रिक्वेस्ट मात्र पठाउनुहुन्छ कि अहिले नै प्रि-बुकिङ गर्नुहुन्छ?
+      के तपाईं प्रि-बुकिङ गर्न चाहनुहुन्छ? केही रकम अग्रिम भुक्तानी (Pre-Booking Advance) गरेर गाडी सुरक्षित गर्नुहुन्छ कि रिक्वेस्ट मात्र पठाउनुहुन्छ?
     </div>
 
     <button type="button" class="btn btn-outline" onclick="sendBookingRequestOnly()">
-      📩 प्रि-बुकिङ रिक्वेस्ट पठाउनुहोस् (बिना भुक्तानी सोधपुछ)
+      📩 प्रि-बुकिङ रिक्वेस्ट मात्र पठाउनुहोस् (बिना भुक्तानी)
     </button>
 
     <button type="button" class="btn btn-primary" onclick="showQrPaymentSection()">
-      💳 प्रि-बुकिङ गर्छु (अग्रिम भुक्तानी QR देखाउनुहोस्)
+      💳 अग्रिम भुक्तानी गरेर प्रि-बुकिङ गर्छु
     </button>
   </div>
 
-  <!-- STEP 4: BANK QR & INSTRUCTIONS (Hidden until "प्रि-बुकिङ गर्छु" is clicked) -->
+  <!-- STEP 4: BANK QR & RE-CONFIRM INSTRUCTIONS -->
   <div class="card hidden" id="stepQrPayment">
     <div class="step-header">
       <span class="step-num">४</span>
-      <h2 class="step-title">आधिकारिक बैंक QR तथा भुक्तानी निर्देशन</h2>
+      <h2 class="step-title">सिद्धार्थ बैंक लिमिटेड — आधिकारिक QR</h2>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label for="advAmountSelect">अग्रिम भुक्तानी रकम छान्नुहोस्</label>
+      <select id="advAmountSelect" onchange="updateQrAmountText()">
+        <option value="5000">अग्रिम रु. ५,०००</option>
+        <option value="10000" selected>अग्रिम रु. १०,०००</option>
+        <option value="15000">अग्रिम रु. १५,०००</option>
+        <option value="20000">अग्रिम रु. २०,०००</option>
+      </select>
     </div>
 
     <div class="qr-box">
-      <div class="bank-head">Siddhartha Bank Ltd. — आधिकारिक कर्पोरेट QR</div>
-      <div class="acct-name">YETI CAR NEPAL PVT. LTD.</div>
-      <div class="acct-meta">यति कार नेपाल प्रा. लि. • PAN: 623683985 • NEPALPAY / ConnectIPS</div>
+      <div class="bank-head">सिद्धार्थ बैंक लिमिटेड — आधिकारिक कर्पोरेट QR</div>
+      <div class="acct-name">YETI CAR NEPAL PVT.LTD.</div>
+      <div class="acct-meta">यति कार नेपाल प्रा. लि. • NEPALPAY / ConnectIPS • PAN: 623683985</div>
 
       <div class="qr-img-wrap">
-        <!-- यदि GitHub repo मा qr.jpg वा qr.png राख्नुभएको छ भने स्वतः लोड हुन्छ -->
         <img src="qr.jpg" alt="Yeti Car Nepal Siddhartha Bank QR" onerror="this.style.display='none'; document.getElementById('qrFallbackText').style.display='block';" />
         <div id="qrFallbackText" style="display:none; font-size:12px; color:#334155; line-height:1.5;">
           <strong>Siddhartha Bank Ltd.</strong><br/>
-          Account Name:<br/><strong>YETI CAR NEPAL PVT. LTD.</strong><br/>
+          Account Name:<br/><strong>YETI CAR NEPAL PVT.LTD.</strong><br/>
           <span style="font-size:11px; color:#64748b;">(GitHub मा <code>qr.jpg</code> अपलोड गरेपछि यहाँ QR फोटो स्वतः देखिन्छ)</span>
         </div>
       </div>
 
-      <div style="font-size:13px; font-weight:700; color:var(--accent-dark);">
-        भुक्तानी गर्नुपर्ने प्रि-बुकिङ रकम: <span id="qrAmountDisplay">रु. १०,०००</span>
+      <div style="font-size:13.5px; font-weight:800; color:var(--accent-dark);">
+        अग्रिम भुक्तानी रकम: <span id="qrAmountDisplay">रु. १०,०००</span>
       </div>
     </div>
 
-    <div class="alert-box">
+    <div class="alert-danger">
       <strong>⚠️ भुक्तानी गर्नुअघि अनिवार्य यकिन (Re-confirm) गर्नुहोस्:</strong><br/>
-      QR स्क्यान गर्दा खातावालाको नाम <strong>"YETI CAR NEPAL PVT. LTD." (यति कार नेपाल प्रा. लि.)</strong> र बैंक <strong>"Siddhartha Bank Ltd."</strong> देखिएको छ कि छैन यकिन गरेर मात्र भुक्तानी गर्नुहोस्।
+      QR स्क्यान गर्दा खातावालाको नाम <strong>"YETI CAR NEPAL PVT.LTD." (यति कार नेपाल प्रा. लि.)</strong> र बैंक <strong>"Siddhartha Bank Ltd."</strong> देखिएको छ कि छैन यकिन गरेर मात्र भुक्तानी गर्नुहोस्।
     </div>
 
     <div class="terms-box">
@@ -547,7 +555,7 @@
     </button>
   </div>
 
-  <!-- STEP 5: RECEIPT UPLOAD & VERIFY SUBMISSION (Hidden until "मैले पेमेन्ट गरें" is clicked) -->
+  <!-- STEP 5: RECEIPT UPLOAD & VERIFY SUBMISSION -->
   <div class="card hidden" id="stepVerifyUpload">
     <div class="step-header">
       <span class="step-num">५</span>
@@ -556,7 +564,7 @@
 
     <label for="receiptFile">भुक्तानी गरेको स्क्रिनसट / भौचर अपलोड गर्नुहोस् *</label>
     <div class="upload-area" id="uploadBox" onclick="document.getElementById('receiptFile').click()">
-      <div id="uploadPrompt">
+      <div>
         📎 <strong>यहाँ थिचेर पेमेन्ट स्क्रिनसट / PDF छान्नुहोस्</strong><br/>
         <span style="font-size:11.5px; color:#64748b;">(eSewa, ConnectIPS, Mobile Banking को रसिद)</span>
       </div>
@@ -566,7 +574,7 @@
     <input type="file" id="receiptFile" accept="image/*,.pdf" class="hidden" onchange="handleFileUpload(event)" />
 
     <label for="txnRemarks">कारोबार विवरण / Remarks (ऐच्छिक)</label>
-    <input type="text" id="txnRemarks" placeholder="उदा. eSewa बाट रु. १०,००० पठाएको..." />
+    <input type="text" id="txnRemarks" placeholder="उदा. eSewa / Mobile Banking बाट पठाएको..." />
 
     <button type="button" class="btn btn-dark" id="btnFinalVerify" disabled onclick="submitFinalVerification()">
       🛡️ मैले प्रि-बुकिङ गरेको छु, कृपया भेरिफाई गर्नुहोस्
@@ -576,31 +584,25 @@
 </div>
 
 <script>
-  // --- 1. NEPALI BS CALENDAR DATA (2082 - 2085 BS) ---
+  // --- 1. NEPALI BS CALENDAR ENGINE (2082 - 2085 BS) ---
   const bsMonths = ["बैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज", "कार्तिक", "मंसिर", "पुष", "माघ", "फागुन", "चैत"];
   const nepaliDigits = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
   function toNpNum(num) {
     return String(num).split("").map(c => (c >= '0' && c <= '9') ? nepaliDigits[Number(c)] : c).join("");
   }
 
-  // Days in each BS month [year]: [12 months]
   const bsCalendarData = {
     2082: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
     2083: [31, 32, 31, 32, 31, 30, 30, 30, 29, 29, 30, 31],
     2084: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
     2085: [31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31]
   };
-  // Anchor: 2082-01-01 BS = 2025-04-14 AD
-  const anchorAd = new Date(2025, 3, 14);
+  const anchorAd = new Date(2025, 3, 14); // 2082-01-01 BS
 
   function bsToAd(y, m, d) {
     let totalDays = 0;
-    for (let yr = 2082; yr < y; yr++) {
-      totalDays += bsCalendarData[yr].reduce((a, b) => a + b, 0);
-    }
-    for (let mo = 0; mo < m; mo++) {
-      totalDays += bsCalendarData[y][mo];
-    }
+    for (let yr = 2082; yr < y; yr++) totalDays += bsCalendarData[yr].reduce((a, b) => a + b, 0);
+    for (let mo = 0; mo < m; mo++) totalDays += bsCalendarData[y][mo];
     totalDays += (d - 1);
     const res = new Date(anchorAd.getTime());
     res.setDate(res.getDate() + totalDays);
@@ -614,13 +616,18 @@
     for (let yr = 2082; yr <= 2085; yr++) {
       for (let mo = 0; mo < 12; mo++) {
         const dim = bsCalendarData[yr][mo];
-        if (diffDays < dim) {
-          return { y: yr, m: mo, d: diffDays + 1 };
-        }
+        if (diffDays < dim) return { y: yr, m: mo, d: diffDays + 1 };
         diffDays -= dim;
       }
     }
     return { y: 2083, m: 7, d: 25 };
+  }
+
+  function adToIso(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
   }
 
   function formatAd(date) {
@@ -638,14 +645,79 @@
     return a.d - b.d;
   }
 
-  // Initialize with today's AD -> BS
+  // --- 2. YETI CAR NEPAL ACTUAL FLEET (Matched to Karobar_AutoBackup.json) ---
+  const defaultVehicles = [
+    { id: "v_1796155897803", name: "NAMMI BOX (SAGAR)", spec: "5 Seater • Automatic EV • White", rate: 5000, deposit: 25000 },
+    { id: "v_1796155563585", name: "BYD DOLPHIN (ASHOK)", spec: "5 Seater • Blade Battery EV • Grey", rate: 5000, deposit: 25000 },
+    { id: "v_1796164871855", name: "MG S5 (ARBIND)", spec: "5 Seater • Mid Range SUV EV • Silver", rate: 5000, deposit: 30000 },
+    { id: "v_1796155735273", name: "BYD ATTO 2 (HARI SIR)", spec: "5 Seater • Mid Range EV • Harbour Grey", rate: 5500, deposit: 30000 },
+    { id: "v_1796155758420", name: "BYD ATTO 2 (MANMOHAN)", spec: "5 Seater • Mid Range EV • Harbour Grey", rate: 5500, deposit: 30000 },
+    { id: "v_1796155778779", name: "BYD ATTO 2 (MAHESH SIR)", spec: "5 Seater • Mid Range EV • Ski White", rate: 5500, deposit: 30000 },
+    { id: "v_1796155914429", name: "VIGO E2 PLUS (ANJALI)", spec: "5 Seater • Mid Range SUV EV • Green", rate: 5500, deposit: 30000 },
+    { id: "v_1796155689818", name: "BYD ATTO 3 (MANOJ SIR)", spec: "5 Seater • Upper Range SUV EV • Blue", rate: 6000, deposit: 35000 },
+    { id: "v_1796155704484", name: "BYD ATTO 3 (PANKAJ)", spec: "5 Seater • Upper Range SUV EV • Grey", rate: 6500, deposit: 35000 },
+    { id: "v_1796155633696", name: "ICAUR V23 (HARI SIR)", spec: "5 Seater • Premium SUV EV • White", rate: 6000, deposit: 40000 },
+    { id: "v_1796155814198", name: "ICAUR V23 (RUBEN SIR)", spec: "5 Seater • Premium SUV EV • Silver", rate: 6500, deposit: 40000 },
+    { id: "v_1796155834803", name: "ICAUR V23 (SHANKAR SIR)", spec: "5 Seater • Premium SUV EV • White", rate: 6500, deposit: 40000 },
+    { id: "v_1796155867092", name: "ICAUR V23 (ROHIT - WHITE)", spec: "5 Seater • Premium SUV EV • White", rate: 6500, deposit: 40000 },
+    { id: "v_1796155882900", name: "ICAUR V23 (ROHIT - GREY)", spec: "5 Seater • Premium SUV EV • Grey", rate: 6500, deposit: 40000 },
+    { id: "v_1796155543492", name: "DEEPAL S05 (RAJAN SIR)", spec: "5 Seater • Luxury SUV EV • White", rate: 7000, deposit: 45000 },
+    { id: "v_1796155652107", name: "RIDDARA RD6 (SAMUCHA)", spec: "5 Seater • Premium Electric Truck • White", rate: 7500, deposit: 50000 },
+    { id: "v_1796155673638", name: "JAECOO J6 (SHANKAR)", spec: "5 Seater • Premium Off-Road EV • White", rate: 8000, deposit: 50000 },
+    { id: "v_1796155585264", name: "HYUNDAI CRETA (RAM SIR)", spec: "5 Seater • Petrol SUV • Stardust", rate: 5700, deposit: 30000 },
+    { id: "v_1796155607872", name: "VITARA BREZZA (AJAY SIR)", spec: "5 Seater • Diesel SUV • White", rate: 5700, deposit: 30000 }
+  ];
+
+  let fleetList = defaultVehicles;
+  let bookedRanges = []; // [{ id: "v_...", s: "YYYY-MM-DD", e: "YYYY-MM-DD" }]
+
+  // Parse live fleet & booked ranges sent from mobile app URL (?d=base64)
+  (function syncFromAppUrl() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("d");
+      if (!raw) return;
+      const decodedJson = decodeURIComponent(escape(atob(raw)));
+      const payload = JSON.parse(decodedJson);
+
+      if (Array.isArray(payload.v) && payload.v.length > 0) {
+        fleetList = payload.v;
+      }
+      if (Array.isArray(payload.b)) {
+        bookedRanges = payload.b;
+      }
+      if (payload.pickup) {
+        const sel = document.getElementById("pickupLocation");
+        const opt = document.createElement("option");
+        opt.value = `0|${payload.pickup} (निःशुल्क)`;
+        opt.textContent = `${payload.pickup} (निःशुल्क)`;
+        sel.insertBefore(opt, sel.firstChild);
+        sel.selectedIndex = 0;
+      }
+      document.getElementById("syncBadge").textContent = "● App Data Synced";
+    } catch (err) {
+      console.warn("Using default fleet list:", err);
+    }
+  })();
+
+  function isVehicleAvailable(vehicleId, startIso, endIso) {
+    for (const b of bookedRanges) {
+      if (b.id === vehicleId && startIso <= b.e && endIso >= b.s) {
+        return false; // Overlaps with existing booking -> hide vehicle
+      }
+    }
+    return true;
+  }
+
+  // --- 3. CALENDAR & DATE HANDLING ---
   const todayAd = new Date();
   const todayBs = adToBs(todayAd);
   let viewYear = todayBs.y;
   let viewMonth = todayBs.m;
-  let pickingTarget = "pickup"; // 'pickup' or 'return'
+  let pickingTarget = "pickup";
   let pickupBs = { ...todayBs };
   let returnBs = { ...todayBs };
+  let selectedVehicle = null;
 
   function setPickingTarget(target) {
     pickingTarget = target;
@@ -657,9 +729,7 @@
     viewMonth += delta;
     if (viewMonth > 11) { viewMonth = 0; viewYear++; }
     if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-    if (!bsCalendarData[viewYear]) {
-      viewYear = Math.max(2082, Math.min(2085, viewYear));
-    }
+    if (!bsCalendarData[viewYear]) viewYear = Math.max(2082, Math.min(2085, viewYear));
     renderCalendar();
   }
 
@@ -709,7 +779,7 @@
           }
           updateDateDisplay();
           renderCalendar();
-          recalculate();
+          renderAvailableVehicles();
         };
       }
       container.appendChild(cell);
@@ -720,7 +790,7 @@
     const ad1 = bsToAd(pickupBs.y, pickupBs.m, pickupBs.d);
     const ad2 = bsToAd(returnBs.y, returnBs.m, returnBs.d);
     const diff = Math.round((ad2 - ad1) / (1000 * 60 * 60 * 24));
-    return Math.max(1, diff + 1); // Inclusive day count (pickup + return day)
+    return Math.max(1, diff + 1);
   }
 
   function updateDateDisplay() {
@@ -735,103 +805,130 @@
     document.getElementById("daysPill").textContent = `जम्मा अवधि: ${toNpNum(days)} दिन (लैजाने र फिर्ता मिति सहित)`;
   }
 
-  // --- 2. AVAILABLE EV FLEET & PRICING ---
-  const vehicles = [
-    { id: "nammi", name: "Dongfeng Nammi Box", spec: "5 Seater • 330 km Range • Automatic EV", rate: 7000, deposit: 25000, advance: 10000 },
-    { id: "netav", name: "Neta V Electric", spec: "5 Seater • 380 km Range • Compact SUV", rate: 6500, deposit: 25000, advance: 10000 },
-    { id: "atto2", name: "BYD Atto 2", spec: "5 Seater • Blade Battery • Premium EV", rate: 8500, deposit: 30000, advance: 10000 },
-    { id: "dolphin", name: "BYD Dolphin", spec: "5 Seater • 340 km Range • Hatchback EV", rate: 8000, deposit: 30000, advance: 10000 },
-    { id: "deepal", name: "Deepal S05", spec: "5 Seater • Luxury SUV • Long Range EV", rate: 11000, deposit: 35000, advance: 15000 },
-    { id: "mgzs", name: "MG ZS EV", spec: "5 Seater • Panoramic Sunroof • SUV", rate: 8500, deposit: 30000, advance: 10000 }
-  ];
+  // --- 4. AUTOMATICALLY FILTER & DISPLAY AVAILABLE VEHICLES ---
+  function renderAvailableVehicles() {
+    const startIso = adToIso(bsToAd(pickupBs.y, pickupBs.m, pickupBs.d));
+    const endIso = adToIso(bsToAd(returnBs.y, returnBs.m, returnBs.d));
 
-  let selectedVehicle = vehicles[0];
-
-  function renderVehicles() {
+    const available = fleetList.filter(v => isVehicleAvailable(v.id, startIso, endIso));
     const list = document.getElementById("vehicleList");
     list.innerHTML = "";
-    vehicles.forEach(v => {
+
+    if (available.length === 0) {
+      selectedVehicle = null;
+      document.getElementById("pricingArea").classList.add("hidden");
+      document.getElementById("stepCustomer").classList.add("hidden");
+      list.innerHTML = `<div class="no-veh-box">छानिएको मितिमा सबै गाडीहरू बुक भइसकेका छन्। कृपया पात्रोबाट अर्को मिति छान्नुहोस्।</div>`;
+      return;
+    }
+
+    document.getElementById("pricingArea").classList.remove("hidden");
+    document.getElementById("stepCustomer").classList.remove("hidden");
+
+    if (!selectedVehicle || !available.some(v => v.id === selectedVehicle.id)) {
+      selectedVehicle = available[0];
+    }
+
+    available.forEach(v => {
       const card = document.createElement("div");
       card.className = "veh-card" + (v.id === selectedVehicle.id ? " selected" : "");
       card.innerHTML = `
         <div>
           <div class="veh-name">${v.name}</div>
-          <div class="veh-spec">${v.spec}</div>
+          <div class="veh-spec">${v.spec || "Self-Drive Vehicle"}</div>
           <span class="veh-status">✓ छानिएको मितिमा उपलब्ध</span>
         </div>
         <div class="veh-price">
-          <div class="veh-rate">रु. ${v.rate.toLocaleString()}</div>
+          <div class="veh-rate">रु. ${Number(v.rate).toLocaleString()}</div>
           <div class="veh-unit">प्रति दिन</div>
         </div>
       `;
       card.onclick = () => {
         selectedVehicle = v;
-        renderVehicles();
+        renderAvailableVehicles();
         recalculate();
       };
       list.appendChild(card);
     });
+
+    recalculate();
   }
 
   function recalculate() {
+    if (!selectedVehicle) return;
     const days = getRentalDays();
     const locVal = document.getElementById("pickupLocation").value.split("|");
     const pickupFee = Number(locVal[0]);
-    const totalRent = (selectedVehicle.rate * days) + pickupFee;
+    const totalRent = (Number(selectedVehicle.rate) * days) + pickupFee;
 
     document.getElementById("sumVehicle").textContent = selectedVehicle.name;
-    document.getElementById("sumRateDays").textContent = `रु. ${selectedVehicle.rate.toLocaleString()} × ${toNpNum(days)} दिन`;
+    document.getElementById("sumRateDays").textContent = `रु. ${Number(selectedVehicle.rate).toLocaleString()} × ${toNpNum(days)} दिन`;
     document.getElementById("sumPickupFee").textContent = `रु. ${pickupFee.toLocaleString()}`;
-    document.getElementById("sumDeposit").textContent = `रु. ${selectedVehicle.deposit.toLocaleString()}`;
+    document.getElementById("sumDeposit").textContent = `रु. ${Number(selectedVehicle.deposit || 25000).toLocaleString()}`;
     document.getElementById("sumTotalRent").textContent = `रु. ${totalRent.toLocaleString()}`;
-    document.getElementById("sumAdvance").textContent = `रु. ${selectedVehicle.advance.toLocaleString()}`;
-    document.getElementById("qrAmountDisplay").textContent = `रु. ${selectedVehicle.advance.toLocaleString()}`;
   }
 
-  // --- 3. TWO-PATH BOOKING FLOW ---
-  const WHATSAPP_NUMBER = "9779822799751";
+  function updateQrAmountText() {
+    const val = Number(document.getElementById("advAmountSelect").value);
+    document.getElementById("qrAmountDisplay").textContent = `रु. ${val.toLocaleString()}`;
+  }
+
+  // --- 5. iOS & ANDROID UNIVERSAL WHATSAPP LAUNCHER ---
+  const OFFICIAL_WA = "9779822799751";
+
+  function openWhatsAppUniversal(text) {
+    const encoded = encodeURIComponent(text);
+    // api.whatsapp.com/send with location.href works reliably inside both iOS Safari/WhatsApp & Android Chrome
+    window.location.href = `https://api.whatsapp.com/send?phone=${OFFICIAL_WA}&text=${encoded}`;
+  }
 
   function validateCustomer() {
     const name = document.getElementById("custName").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
     if (!name || !phone) {
-      alert("कृपया ग्राहकको पूरा नाम र मोबाइल नम्बर अनिवार्य भर्नुहोस्।");
+      alert("कृपया पूरा नाम र WhatsApp मोबाइल नम्बर अनिवार्य भर्नुहोस्।");
       return false;
     }
     return true;
   }
 
-  function buildSummaryText() {
+  function buildBookingSummary() {
     const name = document.getElementById("custName").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
     const addr = document.getElementById("custAddress").value.trim() || "उल्लेख नभएको";
     const locLabel = document.getElementById("pickupLocation").value.split("|")[1];
     const days = getRentalDays();
     const pickupFee = Number(document.getElementById("pickupLocation").value.split("|")[0]);
-    const totalRent = (selectedVehicle.rate * days) + pickupFee;
+    const totalRent = (Number(selectedVehicle.rate) * days) + pickupFee;
 
     return [
-      `ग्राहकको नाम: ${name}`,
-      `सम्पर्क नम्बर: ${phone}`,
-      `ठेगाना/गन्तव्य: ${addr}`,
-      `गाडी: ${selectedVehicle.name}`,
-      `लैजाने मिति: ${formatBs(pickupBs)} (${formatAd(bsToAd(pickupBs.y, pickupBs.m, pickupBs.d))})`,
-      `फिर्ता मिति: ${formatBs(returnBs)} (${formatAd(bsToAd(returnBs.y, returnBs.m, returnBs.d))})`,
-      `जम्मा अवधि: ${days} दिन`,
-      `पिकअप स्थान: ${locLabel}`,
-      `अनुमानित जम्मा भाडा: रु. ${totalRent.toLocaleString()}`,
-      `धरौटी (Refundable): रु. ${selectedVehicle.deposit.toLocaleString()}`
+      `• नाम: ${name}`,
+      `• WhatsApp: ${phone}`,
+      `• ठेगाना/गन्तव्य: ${addr}`,
+      `• गाडी: ${selectedVehicle.name} (रु. ${Number(selectedVehicle.rate).toLocaleString()}/दिन)`,
+      `• लैजाने मिति: ${formatBs(pickupBs)} (${formatAd(bsToAd(pickupBs.y, pickupBs.m, pickupBs.d))})`,
+      `• फिर्ता मिति: ${formatBs(returnBs)} (${formatAd(bsToAd(returnBs.y, returnBs.m, returnBs.d))})`,
+      `• जम्मा अवधि: ${days} दिन`,
+      `• पिकअप पोइन्ट: ${locLabel}`,
+      `• अनुमानित जम्मा भाडा: रु. ${totalRent.toLocaleString()}`,
+      `• धरौटी (Refundable): रु. ${Number(selectedVehicle.deposit || 25000).toLocaleString()}`
     ].join("\n");
   }
 
-  // Path A: Send Pre-Booking Request Only
   function sendBookingRequestOnly() {
     if (!validateCustomer()) return;
-    const msg = `नमस्ते यति कार नेपाल प्रा. लि.,\nमलाई तलको विवरणअनुसार गाडीको *प्रि-बुकिङ रिक्वेस्ट (Inquiry)* पठाउन चाहन्छु:\n\n${buildSummaryText()}\n\nकृपया गाडी उपलब्धता र बुकिङ प्रक्रिया पुष्टि गरिदिनुहोला।`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    const msg = [
+      `[आधिकारिक WhatsApp Business +9779822799751]`,
+      `नमस्ते यति कार नेपाल प्रा. लि.!`,
+      `मलाई तलको विवरणअनुसार गाडीको *प्रि-बुकिङ रिक्वेस्ट* पठाउन चाहन्छु:`,
+      ``,
+      buildBookingSummary(),
+      ``,
+      `कृपया गाडी उपलब्धता र बुकिङ पुष्टि गरिदिनुहोला।`
+    ].join("\n");
+    openWhatsAppUniversal(msg);
   }
 
-  // Path B: Pre-Book Now -> Reveal Bank QR & Instructions
   function showQrPaymentSection() {
     if (!validateCustomer()) return;
     const qrSec = document.getElementById("stepQrPayment");
@@ -839,27 +936,22 @@
     qrSec.scrollIntoView({ behavior: "smooth" });
   }
 
-  // Step 4 -> Reveal Upload Receipt Section
   function showUploadSection() {
     const upSec = document.getElementById("stepVerifyUpload");
     upSec.classList.remove("hidden");
     upSec.scrollIntoView({ behavior: "smooth" });
   }
 
-  // Handle Receipt File Selection
   let uploadedFile = null;
   function handleFileUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
     uploadedFile = file;
 
-    const uploadBox = document.getElementById("uploadBox");
+    document.getElementById("uploadBox").classList.add("has-file");
+    document.getElementById("fileNameLabel").textContent = `✓ अपलोड भयो: ${file.name}`;
+
     const previewImg = document.getElementById("previewImg");
-    const fileNameLabel = document.getElementById("fileNameLabel");
-
-    uploadBox.classList.add("has-file");
-    fileNameLabel.textContent = `✓ अपलोड भयो: ${file.name}`;
-
     if (file.type.startsWith("image/")) {
       const reader = new FileReader();
       reader.onload = e => {
@@ -870,43 +962,34 @@
     } else {
       previewImg.style.display = "none";
     }
-
     document.getElementById("btnFinalVerify").disabled = false;
   }
 
-  // Final Verification Submission to WhatsApp Business
-  async function submitFinalVerification() {
-    if (!validateCustomer()) return;
-    if (!uploadedFile) {
-      alert("कृपया पहिले भुक्तानी रसिद अपलोड गर्नुहोस्।");
-      return;
-    }
-
+  function submitFinalVerification() {
+    if (!validateCustomer() || !uploadedFile) return;
+    const adv = Number(document.getElementById("advAmountSelect").value);
     const remarks = document.getElementById("txnRemarks").value.trim() || "रसिद संलग्न छ";
-    const msg = `नमस्ते यति कार नेपाल प्रा. लि.,\n*मैले प्रि-बुकिङ गरेको छु, कृपया भेरिफाई गर्नुहोस्।*\n\n${buildSummaryText()}\nप्रि-बुकिङ अग्रिम भुक्तानी: रु. ${selectedVehicle.advance.toLocaleString()}\nरसिद फाइल: ${uploadedFile.name}\nविवरण: ${remarks}\n\n(मैले भुक्तानीको रसिद अपलोड गरिसकेको छु, कृपया चेक गरी बुकिङ कन्फर्म गरिदिनुहोला।)`;
 
-    // Try sharing image directly on mobile browsers that support file sharing
-    if (navigator.canShare && navigator.canShare({ files: [uploadedFile] })) {
-      try {
-        await navigator.share({
-          files: [uploadedFile],
-          title: "Yeti Car Nepal Pre-Booking Verification",
-          text: msg
-        });
-        return;
-      } catch (err) {
-        // Fallback to direct WhatsApp link if user cancels or browser blocks file share
-      }
-    }
+    const msg = [
+      `[आधिकारिक WhatsApp Business +9779822799751]`,
+      `नमस्ते यति कार नेपाल प्रा. लि.!`,
+      `*मैले प्रि-बुकिङ गरेको छु, कृपया भेरिफाई गर्नुहोस्।*`,
+      ``,
+      buildBookingSummary(),
+      `• प्रि-बुकिङ अग्रिम भुक्तानी: रु. ${adv.toLocaleString()}`,
+      `• रसिद फाइल: ${uploadedFile.name}`,
+      `• विवरण: ${remarks}`,
+      ``,
+      `कृपया भुक्तानी रसिद चेक गरी बुकिङ कन्फर्म गरिदिनुहोला।`
+    ].join("\n");
 
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    openWhatsAppUniversal(msg);
   }
 
-  // Initialize Page
+  // Initialize
   updateDateDisplay();
   renderCalendar();
-  renderVehicles();
-  recalculate();
+  renderAvailableVehicles();
 </script>
 </body>
 </html>
